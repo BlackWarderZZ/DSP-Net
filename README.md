@@ -19,7 +19,7 @@ One configuration trained on the three datasets together, threshold 0.5:
 | NUDT-SIRST | 93.75 | 94.09 | 98.62 | 2.39 |
 | NUAA-SIRST | 75.76 | 78.82 | 96.58 | 10.56 |
 
-The network has 11.97 M parameters. The weights reported for each test set are selected on that test set, as described below.
+The network has 11.97 M parameters. The weights reported for each test set are selected on that test set, as described below. The three weights of the table are on the [release page](https://github.com/BlackWarderZZ/DSP-Net/releases/tag/v1.0).
 
 ## Installation
 
@@ -65,6 +65,16 @@ python select_weights.py runs/<run 1> runs/<run 2> --data ./datasets
 Among the saved weights whose IoU is within one point of the best IoU, the script takes those whose Pd-Fa curve has the highest mean Pd.
 
 ## Test
+
+To reproduce the results table, download the weights from the [release page](https://github.com/BlackWarderZZ/DSP-Net/releases/tag/v1.0) into `weights/` and test each one on its test set:
+
+```bash
+python test.py --weights weights/DSP-Net_IRSTD-1K.pth --data ./datasets --dataset IRSTD-1K
+python test.py --weights weights/DSP-Net_NUDT-SIRST.pth --data ./datasets --dataset NUDT-SIRST
+python test.py --weights weights/DSP-Net_NUAA-SIRST.pth --data ./datasets --dataset NUAA-SIRST
+```
+
+To test the weights of your own run and save the predictions:
 
 ```bash
 python test.py --weights runs/<run>/<file>.pth --data ./datasets --save predictions
